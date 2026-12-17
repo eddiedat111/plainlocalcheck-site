@@ -90,7 +90,6 @@
       <a href="#checked">What I check</a>
       <a href="#findings">Example findings</a>
       <a href="#pricing">Pricing</a>
-      <a href="#reviews">Reviews</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for an audit</a>
     </div>
@@ -233,39 +232,8 @@
 </section>
 
 
-<section id="reviews">
-  <div class="wrap">
-    <h2>Reviews</h2>
-    <p class="sub">The pilot has just opened, so there are no client reviews to show yet. I would rather leave this space empty than fill it with invented praise. Reviews from paying pilot clients will appear here, with their permission, name, company and city.</p>
-    <div class="review-grid">
-      <div class="review-box">
-        <h3 style="margin:0;font-size:21px;font-weight:500">Had a pilot audit? Rate it</h3>
-        <p style="color:var(--ink2);margin:8px 0 0">Pick a rating, write a few plain words, and send. Your email app opens with everything filled in — nothing is submitted from this page.</p>
-        <label>Your rating</label>
-        <div class="stars" id="stars" role="radiogroup" aria-label="Star rating">
-          <button type="button" data-v="1" aria-label="1 star">★</button>
-          <button type="button" data-v="2" aria-label="2 stars">★</button>
-          <button type="button" data-v="3" aria-label="3 stars">★</button>
-          <button type="button" data-v="4" aria-label="4 stars">★</button>
-          <button type="button" data-v="5" aria-label="5 stars">★</button>
-        </div>
-        <label for="rv-name">Name and company (optional)</label>
-        <input id="rv-name" type="text" placeholder="e.g. Sam, Sam's Heating — Plano, TX">
-        <label for="rv-text">Your review</label>
-        <textarea id="rv-text" placeholder="What did the report find? Was the fix list clear?"></textarea>
-        <p style="margin:22px 0 0"><a class="btn" id="rv-send" href="mailto:henry@plainlocalcheck.online?subject=Review%20of%20my%20pilot%20audit">Send review by email</a></p>
-        <p class="fineprint">Reviews are published only with the sender's permission. I may trim for length, but I do not change the meaning or the rating.</p>
-      </div>
-      <div class="card">
-        <h3>Be one of the first reviews</h3>
-        <p>Pilot audits are $249 for one location while this page is still empty. If the report is useful, your review — good or bad — helps the next owner decide.</p>
-        <p style="margin-top:20px"><a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for a pilot audit</a></p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section class="alt" id="faq">
+<section id="faq">
   <div class="wrap">
     <h2>Questions</h2>
     <p class="sub">The short answers. Anything else, write to me.</p>
@@ -321,18 +289,5 @@
 </footer>
 
 
-<script>
-(function(){
-  var rating=0, stars=document.querySelectorAll('#stars button');
-  function paint(){stars.forEach(function(b){b.classList.toggle('on',+b.dataset.v<=rating);});}
-  stars.forEach(function(b){b.addEventListener('click',function(){rating=+b.dataset.v;paint();});});
-  document.getElementById('rv-send').addEventListener('click',function(e){
-    var name=document.getElementById('rv-name').value.trim();
-    var text=document.getElementById('rv-text').value.trim();
-    var body='Rating: '+(rating?rating+' / 5':'not given')+'\nName/company: '+(name||'(not given)')+'\n\n'+(text||'(no review text)')+'\n\nYou may publish this review with my name and company: yes / no';
-    this.href='mailto:henry@plainlocalcheck.online?subject='+encodeURIComponent('Review of my pilot audit')+'&body='+encodeURIComponent(body);
-  });
-})();
-</script>
 </body>
 </html>
