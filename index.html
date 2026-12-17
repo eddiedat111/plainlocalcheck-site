@@ -8,76 +8,103 @@
 <meta name="description" content="A hand-checked written audit of one location's local pages and public Google profile, with a narrated video walkthrough and email Q&A. Pilot audits are $249 for one location. No ranking promises.">
 <style>
   :root{
-    --primary:#5266eb; --periwinkle:#9cb4e8; --canvas:#fbfcfd; --surface:#fff;
-    --tint:#fbfbff; --lavender:#edecfb; --night:#171721; --night-raised:#1e1e2a;
-    --ink:#28253b; --ink2:#554e7b; --on-dark:#ededf3; --fog:#c3c3cc; --slate:#70707d;
+    --bg:#F8F7F3; --ink:#171721; --ink2:#45434f; --muted:#6b6875;
+    --indigo:#4355D6; --indigo-dark:#3444b4; --line:#e3e0d6; --paper:#fffefb;
   }
   *{box-sizing:border-box}
-  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--canvas);line-height:1.55}
-  a{color:var(--primary);text-decoration:none}
-  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
-  nav{background:var(--night);color:var(--on-dark)}
-  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .logo{display:inline-flex;align-items:center;gap:12px;font-size:19px;font-weight:600;letter-spacing:.2px;color:var(--on-dark)}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.55;font-size:17px}
+  a{color:var(--indigo)}
+  a:focus-visible,summary:focus-visible{outline:3px solid var(--indigo);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+  nav{border-bottom:1px solid var(--line)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;min-height:72px;gap:16px}
+  .logo{display:inline-flex;align-items:center}
   .logo img{height:38px;width:auto;display:block}
-  .logo span{color:var(--periwinkle)}
-  .nav-links{display:flex;gap:8px;align-items:center}
-  .nav-links a{color:var(--on-dark);padding:10px 18px;border-radius:40px;font-size:15px}
-  .nav-links a:hover{background:rgba(175,178,206,.2)}
-  .btn{display:inline-block;background:var(--primary);color:#fff!important;padding:13px 26px;border-radius:32px;font-size:16px;font-weight:500}
-  .btn:hover{background:#4255d6}
-  .btn-glass{background:rgba(175,178,206,.2);color:var(--on-dark)!important;padding:13px 26px;border-radius:40px;font-size:16px;display:inline-block}
-  header{background:var(--night);color:var(--on-dark);padding:88px 0 96px}
-  .eyebrow{font-size:14px;font-weight:500;letter-spacing:.6px;text-transform:uppercase;color:var(--periwinkle);margin:0 0 20px}
-  h1{font-size:52px;font-weight:480;line-height:1.1;margin:0 0 24px;max-width:760px}
-  .lead{font-size:20px;line-height:1.45;color:#c9c9d6;max-width:680px;margin:0 0 36px;font-weight:360}
+  .nav-links{display:flex;gap:4px;align-items:center}
+  .nav-links a{color:var(--ink);text-decoration:none;padding:10px 14px;font-size:15px}
+  .nav-links a:hover{color:var(--indigo)}
+  .btn{display:inline-block;background:var(--indigo);color:#fff!important;text-decoration:none;padding:14px 26px;border-radius:8px;font-size:16px;font-weight:600}
+  .btn:hover{background:var(--indigo-dark)}
+  .nav-links a.btn{color:#fff;padding:11px 20px;white-space:nowrap}
+  .btn-secondary{display:inline-block;color:var(--indigo);text-decoration:none;padding:13px 22px;border:1px solid var(--indigo);border-radius:8px;font-size:16px;font-weight:600;background:transparent}
+  .btn-secondary:hover{background:#eceefb}
+  header{padding:72px 0 80px}
+  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:start}
+  .eyebrow{font-size:13px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--indigo);margin:6px 0 18px}
+  h1{font-size:50px;font-weight:650;line-height:1.08;letter-spacing:-.5px;margin:0 0 22px}
+  .lead{font-size:20px;line-height:1.5;color:var(--ink2);margin:0 0 32px;max-width:520px}
   .hero-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
-  .hero-note{margin-top:22px;font-size:14px;color:var(--fog)}
-  section{padding:88px 0}
-  section.alt{background:var(--tint)}
-  h2{font-size:36px;font-weight:480;line-height:1.15;margin:0 0 16px}
-  .sub{font-size:18px;color:var(--ink2);max-width:680px;margin:0 0 48px;font-weight:360}
-  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
-  .card{background:var(--lavender);border-radius:12px;padding:32px}
-  .card.white{background:var(--surface);border:1px solid #e7e5f5}
-  .card h3{font-size:21px;font-weight:500;margin:0 0 10px}
-  .card p{margin:0;color:var(--ink2);font-size:16px}
-  .num{display:inline-flex;width:34px;height:34px;border-radius:50%;background:var(--primary);color:#fff;align-items:center;justify-content:center;font-weight:600;margin-bottom:18px}
-  .finding{background:var(--surface);border:1px solid #e7e5f5;border-radius:12px;padding:28px 32px;margin-bottom:16px;display:flex;gap:20px}
-  .tag{flex:none;height:fit-content;background:rgba(82,102,235,.1);color:var(--ink);border-radius:40px;padding:6px 14px;font-size:13px;font-weight:500}
-  .finding h3{margin:2px 0 6px;font-size:18px;font-weight:500}
-  .finding p{margin:0;color:var(--ink2)}
-  .fineprint{font-size:14px;color:var(--slate);margin-top:20px}
-  .price-card{background:var(--night);color:var(--on-dark);border-radius:16px;padding:48px;display:grid;grid-template-columns:1fr 1fr;gap:48px}
-  .price{font-size:60px;font-weight:480;line-height:1.1}
-  .price small{font-size:18px;color:var(--fog)}
-  .price-card ul{margin:0;padding:0;list-style:none}
-  .price-card li{padding:10px 0;border-bottom:1px solid #2b2b3a;color:#d8d8e4}
-  .price-card li:last-child{border-bottom:none}
-  .check{color:var(--periwinkle);margin-right:10px}
-  details{background:var(--surface);border:1px solid #e7e5f5;border-radius:12px;padding:22px 28px;margin-bottom:12px}
-  summary{font-size:17px;font-weight:500;cursor:pointer}
-  details p{color:var(--ink2);margin:12px 0 0}
-  .cta{background:var(--lavender);border-radius:16px;padding:56px;text-align:center}
-  .cta h2{margin-bottom:12px}
-  .cta p{color:var(--ink2);font-size:18px;margin:0 auto 32px;max-width:560px}
-  footer{background:var(--night);color:var(--fog);padding:56px 0;font-size:14px}
+  .hero-note{margin:20px 0 0;font-size:15px;color:var(--muted)}
+  .sample{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--indigo);padding:30px 32px;box-shadow:0 18px 40px rgba(23,23,33,.07)}
+  .sample-label{font-size:12px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+  .sample h2{font-size:26px;line-height:1.2;margin:0 0 22px;letter-spacing:-.3px}
+  .sample dl{margin:0}
+  .sample dt{font-size:12px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;color:var(--indigo);margin:18px 0 5px}
+  .sample dt:first-of-type{margin-top:0}
+  .sample dd{margin:0;color:var(--ink2);font-size:16px}
+  section{padding:72px 0;border-top:1px solid var(--line)}
+  h2.sec{font-size:34px;font-weight:650;line-height:1.15;letter-spacing:-.4px;margin:0 0 14px}
+  .sub{font-size:18px;color:var(--ink2);max-width:680px;margin:0 0 44px}
+  .findings{display:grid;grid-template-columns:1fr 1fr;gap:0 56px}
+  .finding{border-top:2px solid var(--ink);padding:22px 0 26px}
+  .tag{font-size:12px;font-weight:700;letter-spacing:1.3px;text-transform:uppercase;color:var(--indigo)}
+  .finding h3{font-size:22px;line-height:1.25;margin:8px 0 10px;letter-spacing:-.2px}
+  .finding p{margin:0;color:var(--ink2);font-size:16px}
+  .fineprint{font-size:14px;color:var(--muted);margin:8px 0 0}
+  .check-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 48px}
+  .check-item{border-top:1px solid var(--line);padding-top:18px}
+  .check-item h3{font-size:19px;margin:0 0 8px}
+  .check-item p{margin:0;color:var(--ink2);font-size:16px}
+  .steps{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+  .step .num{font-size:15px;font-weight:700;color:var(--indigo);border-bottom:2px solid var(--indigo);display:inline-block;padding-bottom:6px;margin-bottom:14px}
+  .step h3{font-size:19px;margin:0 0 8px}
+  .step p{margin:0;color:var(--ink2);font-size:16px}
+  .price-block{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start;border-top:2px solid var(--ink);padding-top:36px}
+  .price{font-size:56px;font-weight:650;line-height:1.05;letter-spacing:-1px}
+  .price small{font-size:19px;font-weight:500;color:var(--muted);letter-spacing:0}
+  .price-block .desc{color:var(--ink2);margin:16px 0 28px;max-width:440px}
+  .price-block ul{margin:0;padding:0;list-style:none}
+  .price-block li{padding:12px 0 12px 30px;border-bottom:1px solid var(--line);color:var(--ink2);position:relative}
+  .price-block li::before{content:"✓";position:absolute;left:2px;color:var(--indigo);font-weight:700}
+  details{border-bottom:1px solid var(--line);padding:20px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{font-size:18px;font-weight:600;cursor:pointer;list-style:none}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"+";float:right;color:var(--indigo);font-weight:700}
+  details[open] summary::after{content:"–"}
+  details p{color:var(--ink2);margin:12px 0 0;max-width:760px}
+  .contact{padding:80px 0}
+  .contact h2{font-size:36px;font-weight:650;letter-spacing:-.4px;margin:0 0 14px}
+  .contact p{color:var(--ink2);font-size:18px;max-width:600px;margin:0 0 30px}
+  footer{border-top:1px solid var(--line);padding:44px 0 52px;font-size:14px;color:var(--muted)}
   footer .wrap{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
-  footer .logo{margin-bottom:10px;display:block}
-
-  .review-box{background:var(--surface);border:1px solid #e7e5f5;border-radius:16px;padding:40px}
-  .stars{display:flex;gap:6px;margin:8px 0 20px}
-  .stars button{background:none;border:none;font-size:34px;line-height:1;color:#d5d2e8;cursor:pointer;padding:2px}
-  .stars button.on{color:#f5a623}
-  .review-box label{display:block;font-size:14px;font-weight:500;margin:16px 0 6px}
-  .review-box input,.review-box textarea{width:100%;border:1px solid #d9d6ec;border-radius:12px;padding:13px 16px;font:inherit;font-size:16px;color:var(--ink);background:var(--tint)}
-  .review-box textarea{min-height:110px;resize:vertical}
-  .review-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:20px;align-items:start}
-  @media(max-width:760px){.review-grid{grid-template-columns:1fr}.review-box{padding:28px 22px}}
-  @media(max-width:760px){
-    h1{font-size:36px} h2{font-size:28px} header{padding:56px 0 64px} section{padding:56px 0}
-    .price-card{grid-template-columns:1fr;padding:32px} .cta{padding:36px 24px}
-    .nav-links a:not(.btn){display:none} .finding{flex-direction:column;gap:12px}
+  footer .logo{margin-bottom:10px}
+  footer a{color:var(--indigo)}
+  @media(max-width:900px){
+    .nav-links a:not(.btn){display:none}
+    .hero{grid-template-columns:1fr;gap:44px}
+    .check-grid{grid-template-columns:1fr 1fr}
+    .steps{grid-template-columns:1fr 1fr}
+    .price-block{grid-template-columns:1fr;gap:36px}
+  }
+  @media(max-width:640px){
+    .nav-links a.btn{padding:10px 14px;font-size:14px}
+    .logo img{height:32px}
+    body{font-size:16px}
+    .nav-links a:not(.btn){display:none}
+    header{padding:48px 0 56px}
+    h1{font-size:36px}
+    .lead{font-size:18px}
+    .hero-cta .btn,.hero-cta .btn-secondary{width:100%;text-align:center}
+    .sample{padding:24px 22px}
+    section{padding:52px 0}
+    h2.sec{font-size:28px}
+    .findings{grid-template-columns:1fr}
+    .check-grid{grid-template-columns:1fr}
+    .steps{grid-template-columns:1fr;gap:28px}
+    .price{font-size:44px}
+    .contact h2{font-size:29px}
   }
 </style>
 </head>
@@ -85,10 +112,10 @@
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#" aria-label="Plain Local Check home"><img src="assets/logo-light.svg" alt="Plain Local Check"></a>
+    <a class="logo" href="#" aria-label="Plain Local Check home"><img src="assets/logo.svg" alt="Plain Local Check"></a>
     <div class="nav-links">
-      <a href="#checked">What I check</a>
       <a href="#findings">Example findings</a>
+      <a href="#checked">What I check</a>
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for an audit</a>
@@ -97,110 +124,117 @@
 </nav>
 
 <header>
-  <div class="wrap">
-    <p class="eyebrow">Local pages &amp; Google profile, checked by hand</p>
-    <h1>A plain written check of the pages nearby customers actually land on.</h1>
-    <p class="lead">I read your homepage, the city and service pages you list, and your public Google profile. Then I write down what is wrong, show the evidence, and put the fixes in the order I would do them. No dashboard, no score out of 100, no ranking promises.</p>
-    <div class="hero-cta">
-      <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for a pilot audit — $249</a>
-      <a class="btn-glass" href="#findings">See example findings</a>
+  <div class="wrap hero">
+    <div>
+      <p class="eyebrow">Manual audit for local businesses</p>
+      <h1>Find what’s wrong on your local pages and Google profile.</h1>
+      <p class="lead">I check your public pages by hand, show the evidence, and tell you what to fix first.</p>
+      <div class="hero-cta">
+        <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for a pilot audit — $249</a>
+        <a class="btn-secondary" href="#findings">See example findings</a>
+      </div>
+      <p class="hero-note">$249 covers one location: a written report, a 5–7 minute narrated video, and email Q&amp;A for 14 days. No call needed — everything happens by email.</p>
     </div>
-    <p class="hero-note">One location. Written report, narrated video, email Q&amp;A for 14 days. There is no call.</p>
+    <div class="sample" aria-label="Example finding from a report">
+      <p class="sample-label">Example finding</p>
+      <h2>32 cities listed, 7 with pages</h2>
+      <dl>
+        <dt>Evidence</dt>
+        <dd>The service-area list names 32 cities, but only seven link to a page of their own. The other 25 are plain text.</dd>
+        <dt>Why it matters</dt>
+        <dd>A customer in one of those cities lands on a generic page that never mentions their town, so nothing tells them you actually work there.</dd>
+        <dt>Suggested fix</dt>
+        <dd>Give the cities you really serve a page each, or take the rest off the list. A shorter list you can back up beats a long one you cannot.</dd>
+      </dl>
+    </div>
   </div>
 </header>
 
-<section id="checked">
+<section id="findings">
   <div class="wrap">
-    <h2>What I check</h2>
-    <p class="sub">The audit covers one location and the public pages a nearby customer is likely to find first. Everything below is read by a person, not scraped into a template.</p>
-    <div class="grid">
-      <div class="card">
-        <h3>Your homepage</h3>
-        <p>Does it say where you work and what you do, in words a customer would search? Are hours, phone number and service area consistent with the rest of the site? Is anything duplicated, stale or contradicting itself?</p>
-      </div>
-      <div class="card">
-        <h3>City and service pages</h3>
-        <p>If you list thirty cities, do those cities have real pages, or just names in a footer? Are service links pointing at pages for the places you claim to serve? Are there placeholder or duplicate pages still live?</p>
-      </div>
-      <div class="card">
-        <h3>Your public Google profile</h3>
-        <p>Categories, hours, services, photos and the details a customer sees in Maps and local results, compared against what your website says. Mismatches between the two are common and easy to miss from inside the business.</p>
-      </div>
-      <div class="card">
-        <h3>Consistency and dead ends</h3>
-        <p>Two different phone numbers, emergency service advertised next to office hours, blog posts from years ago presented as news, contact pages that make calling harder than it should be.</p>
-      </div>
-      <div class="card">
-        <h3>What a customer would do next</h3>
-        <p>On a phone, can someone find the number, the hours and the service area without hunting? The report follows the path a real visitor takes, not the sitemap.</p>
-      </div>
-      <div class="card">
-        <h3>Fixes in order</h3>
-        <p>Every finding comes with the evidence and a suggested fix, ranked by what I would do first. The list is written so you can hand it to whoever maintains your site.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="alt" id="findings">
-  <div class="wrap">
-    <h2>What findings look like</h2>
+    <h2 class="sec">Example findings</h2>
     <p class="sub">Real patterns from checks like this one. Your report names the page, quotes what it says, and explains why it matters.</p>
-
-    <div class="finding">
-      <span class="tag">Service area</span>
-      <div>
+    <div class="findings">
+      <div class="finding">
+        <span class="tag">Service area</span>
         <h3>32 cities listed, 7 with pages</h3>
-        <p>The service-area list names 32 cities, but only seven link to a page of their own. The rest are plain text. A customer in one of those cities lands on a generic page that never mentions their town.</p>
+        <p>The service-area list names 32 cities, but only seven link to a page of their own. The rest are plain text, and a customer there lands on a generic page that never mentions their town.</p>
       </div>
-    </div>
-    <div class="finding">
-      <span class="tag">Homepage</span>
-      <div>
+      <div class="finding">
+        <span class="tag">Homepage</span>
         <h3>The same block, twice</h3>
         <p>The introduction paragraph appears twice on the homepage, word for word. It reads like a template that was never finished, and it wastes the space where hours or service area could be.</p>
       </div>
-    </div>
-    <div class="finding">
-      <span class="tag">Hours</span>
-      <div>
+      <div class="finding">
+        <span class="tag">Hours</span>
         <h3>“24/7 emergency service”, 9 to 5 hours</h3>
         <p>The page advertises round-the-clock emergency service while the hours on the same page say 9am to 5pm every day. One of those is wrong, and a customer with a burst pipe will believe the wrong one.</p>
       </div>
-    </div>
-    <div class="finding">
-      <span class="tag">Sitemap</span>
-      <div>
+      <div class="finding">
+        <span class="tag">Sitemap</span>
         <h3>Placeholder pages still published</h3>
         <p>The sitemap still lists pages called “AC Repair in Geo City, GeoSt”, “Test Page” and “Money Tree”, next to two overlapping sets of city pages. Search engines can find all of it.</p>
       </div>
     </div>
-    <p class="fineprint">Examples are patterns, not client results. I do not publish client names or claim outcomes I cannot show.</p>
+    <p class="fineprint">These are example patterns, not client results. I do not publish client names or claim outcomes I cannot show.</p>
   </div>
 </section>
 
-<section>
+<section id="checked">
   <div class="wrap">
-    <h2>How it works</h2>
+    <h2 class="sec">What I check</h2>
+    <p class="sub">One location, and the public pages a nearby customer is likely to find first. Everything below is read by a person, not scraped into a template.</p>
+    <div class="check-grid">
+      <div class="check-item">
+        <h3>Your homepage</h3>
+        <p>Does it say where you work and what you do, in words a customer would search? Are hours, phone number and service area consistent with the rest of the site?</p>
+      </div>
+      <div class="check-item">
+        <h3>City and service pages</h3>
+        <p>If you list thirty cities, do those cities have real pages, or just names in a footer? Are there placeholder or duplicate pages still live?</p>
+      </div>
+      <div class="check-item">
+        <h3>Your public Google profile</h3>
+        <p>Categories, hours, services and photos, compared against what your website says. Mismatches between the two are common and easy to miss from inside the business.</p>
+      </div>
+      <div class="check-item">
+        <h3>Consistency and dead ends</h3>
+        <p>Two different phone numbers, emergency service advertised next to office hours, old blog posts presented as news, contact pages that make calling harder than it should be.</p>
+      </div>
+      <div class="check-item">
+        <h3>What a customer would do next</h3>
+        <p>On a phone, can someone find the number, the hours and the service area without hunting? I follow the path a real visitor takes, not the sitemap.</p>
+      </div>
+      <div class="check-item">
+        <h3>Fixes in order</h3>
+        <p>Every finding comes with the evidence and a suggested fix, ranked by what I would do first — written so you can hand it to whoever maintains your site.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="how">
+  <div class="wrap">
+    <h2 class="sec">How it works</h2>
     <p class="sub">Everything happens by email. You never have to get on a call with me.</p>
-    <div class="grid">
-      <div class="card white">
-        <span class="num">1</span>
+    <div class="steps">
+      <div class="step">
+        <span class="num">Step 1</span>
         <h3>You write to me</h3>
         <p>Send your website and the city you serve to <a href="mailto:henry@plainlocalcheck.online">henry@plainlocalcheck.online</a>. I confirm the location is a fit before any payment.</p>
       </div>
-      <div class="card white">
-        <span class="num">2</span>
+      <div class="step">
+        <span class="num">Step 2</span>
         <h3>I check it by hand</h3>
         <p>I read the homepage, city and service pages, and your public Google profile, and note every problem with the evidence next to it.</p>
       </div>
-      <div class="card white">
-        <span class="num">3</span>
+      <div class="step">
+        <span class="num">Step 3</span>
         <h3>You get the report and video</h3>
         <p>A written report for one location, plus a 5–7 minute recorded walkthrough with narration and subtitles showing each finding on the page.</p>
       </div>
-      <div class="card white">
-        <span class="num">4</span>
+      <div class="step">
+        <span class="num">Step 4</span>
         <h3>Questions by email</h3>
         <p>If anything in the report is unclear, ask by email within 14 days. Two rounds of replies are included, so your web person can ask too.</p>
       </div>
@@ -208,34 +242,32 @@
   </div>
 </section>
 
-<section class="alt" id="pricing">
+<section id="pricing">
   <div class="wrap">
-    <h2>Pilot pricing</h2>
+    <h2 class="sec">Pilot pricing</h2>
     <p class="sub">One flat price while the pilot runs. No monthly contract, no upsell call.</p>
-    <div class="price-card">
+    <div class="price-block">
       <div>
         <div class="price">$249 <small>/ one location</small></div>
-        <p style="color:#c9c9d6;margin:18px 0 28px">A careful read of your public pages and a fix list you can hand to whoever maintains your site.</p>
-        <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for a pilot audit</a>
+        <p class="desc">A careful read of your public pages and a fix list you can hand to whoever maintains your site.</p>
+        <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">Ask for a pilot audit — $249</a>
       </div>
       <ul>
-        <li><span class="check">✓</span>Written report for one location</li>
-        <li><span class="check">✓</span>Homepage, city/service pages and public Google profile checked by hand</li>
-        <li><span class="check">✓</span>5–7 minute narrated video walkthrough with subtitles</li>
-        <li><span class="check">✓</span>Fixes ranked in the order I would do them</li>
-        <li><span class="check">✓</span>Email Q&amp;A for 14 days, two reply rounds included</li>
-        <li><span class="check">✓</span>No call, no contract, no ranking promises</li>
+        <li>Written report for one location</li>
+        <li>Homepage, city/service pages and public Google profile checked by hand</li>
+        <li>5–7 minute narrated video walkthrough with subtitles</li>
+        <li>Fixes ranked in the order I would do them</li>
+        <li>Email Q&amp;A for 14 days, two reply rounds included</li>
+        <li>No call, no contract, no ranking promises</li>
       </ul>
     </div>
-    <p class="fineprint">I do not promise a ranking, more calls, or more revenue. Search results depend on your market, your competitors, and work only you or your web person can approve.</p>
+    <p class="fineprint" style="margin-top:28px">I do not promise a ranking, more calls, or more revenue. Search results depend on your market, your competitors, and work only you or your web person can approve.</p>
   </div>
 </section>
 
-
-
 <section id="faq">
   <div class="wrap">
-    <h2>Questions</h2>
+    <h2 class="sec">Questions</h2>
     <p class="sub">The short answers. Anything else, write to me.</p>
     <details>
       <summary>Is this an automated scan?</summary>
@@ -264,30 +296,27 @@
   </div>
 </section>
 
-<section class="alt">
+<section class="contact">
   <div class="wrap">
-    <div class="cta">
-      <h2>Want your pages checked?</h2>
-      <p>Write to me with your website and the city you serve. I will confirm the location is a fit and tell you the next step.</p>
-      <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">henry@plainlocalcheck.online</a>
-    </div>
+    <h2>Want your pages checked?</h2>
+    <p>Write to me with your website and the city you serve. I will confirm the location is a fit and tell you the next step — before any payment.</p>
+    <a class="btn" href="mailto:henry@plainlocalcheck.online?subject=Pilot%20audit%20for%20one%20location">henry@plainlocalcheck.online</a>
   </div>
 </section>
 
 <footer>
   <div class="wrap">
     <div>
-      <span class="logo"><img src="assets/logo-light.svg" alt="Plain Local Check"></span>
-      A plain written check of your local pages and Google profile.
+      <span class="logo"><img src="assets/logo.svg" alt="Plain Local Check"></span>
+      <div>A plain written check of your local pages and Google profile.</div>
     </div>
     <div>
-      <a href="mailto:henry@plainlocalcheck.online" style="color:var(--periwinkle)">henry@plainlocalcheck.online</a><br>
+      <a href="mailto:henry@plainlocalcheck.online">henry@plainlocalcheck.online</a><br>
       plainlocalcheck.online<br>
       2623 44th Ave, San Francisco, CA 94116
     </div>
   </div>
 </footer>
-
 
 </body>
 </html>
